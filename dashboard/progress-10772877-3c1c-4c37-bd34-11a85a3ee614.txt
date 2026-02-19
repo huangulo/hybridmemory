@@ -1,0 +1,51 @@
+# Progress Log
+Run: 10772877-3c1c-4c37-bd34-11a85a3ee614
+Task: Improve HybridMemoryDashboard Authentication UI and Theme
+Started: Thu Feb 19 05:47 UTC 2026
+
+## Codebase Patterns
+- Tests are written using `node:test` and run with `node --test`.
+- The dashboard is a single-file Express application (`server.js`) that fetches data from an external API (Pangolin).
+
+---
+## 2026-02-19 05:58 UTC - US-001: Install dependencies and configure express-session
+- Installed `express-session` and `supertest`.
+- Configured `express-session` middleware in `server.js` with basic settings (`secret`, `resave`, `saveUninitialized`).
+- Added `test-session.js` to verify session middleware configuration.
+- **Learnings:** The server uses `require()` (CommonJS). `express-session` setup is standard but requires a secret for signing cookies.
+---
+
+## 2026-02-19 - US-002: Implement authentication middleware and login/logout routes
+- Implemented credentials validation (admin/password123)
+- Added session-based auth middleware
+- Created /login and /logout routes
+- Updated dashboard UI to be dark-themed and included logout button
+- Added auth.test.js with node:test and supertest
+- Files changed: server.js, auth.test.js
+- **Learnings:** project uses plain express without separate templates, all HTML is in server.js strings.
+---
+
+## 2026-02-19 06:11 UTC - US-003: Create custom dark-themed login page
+- Implemented a custom HTML login form at `/login` with a dark theme.
+- Styled the page with background `#1a1a1a`, text `white`, and accent color `#4a9eff`.
+- Added a POST route for `/login` to handle credentials and session creation.
+- Added `login.test.js` to verify rendering, styling, and login redirection logic.
+- Fixed template literal escaping issues in `server.js`.
+- **Learnings:** Since the app serves raw HTML via `res.send()`, careful escaping of backticks in template literals is necessary when editing.
+---
+
+## 2026-02-19 06:17 UTC - US-004: Apply dark theme to main dashboard and add logout button
+- Updated main dashboard CSS to follow dark theme: background `#1a1a1a`, text `#e0e0e0`, tables `#2a2a2a`.
+- Added a 'Logout' button in the header linking to `/logout`.
+- Added `theme.test.js` to verify CSS colors and existence of logout button.
+- **Learnings:** The dashboard's HTML is embedded directly in `server.js`, making it easy to style but requiring careful attention to string concatenation/template literals.
+---
+---
+## 2026-02-19 06:42 UTC - US-005: Final integration and port verification
+- Verified server runs on port 3334.
+- Implemented `e2e.test.js` covering the full authentication flow (unauth redirect -> login -> dashboard -> logout).
+- Confirmed dark theme consistency across login and dashboard pages.
+- Exported `app` from `server.js` for easier testing with `supertest`.
+- Added `.gitignore` to prevent committing sensitive files or `node_modules`.
+- **Learnings:** Exporting the Express `app` without calling `.listen()` in the module scope allows tests to start/stop the server on ephemeral ports, avoiding conflicts with the running application.
+---
